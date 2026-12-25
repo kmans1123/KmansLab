@@ -1,0 +1,32 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-text-motion="mask"] {
+    animation: text-mask-in .5s cubic-bezier(.22, .65, .36, 1) var(--text-entry-delay, 0ms) backwards;
+  }
+
+  [data-text-motion="fade"] {
+    animation: text-fade-up .43s ease-out var(--text-entry-delay, 90ms) backwards;
+  }
+
+  /* Reuse each page's scroll reveal state to replay the text on entry. */
+  [data-reveal]:is(.is-outside, .awaiting-entry) [data-text-motion] {
+    animation: none;
+  }
+
+  @keyframes text-mask-in {
+    from {
+      opacity: .45;
+      transform: translateY(.22em);
+      clip-path: inset(95% -.18em -.2em -.18em);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      clip-path: inset(-.2em -.18em -.2em -.18em);
+    }
+  }
+
+  @keyframes text-fade-up {
+    from { opacity: .35; transform: translateY(.35rem); }
+    to { opacity: 1; transform: none; }
+  }
+}
